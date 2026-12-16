@@ -3,17 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mở Gmail</title>
+  <title>Gửi yêu cầu đổi SĐT</title>
   <style>
     body { font-family: -apple-system, BlinkMacSystemFont, sans-serif; text-align: center; padding: 48px 20px; margin: 0; background: #f5f6f8; color: #202124; }
     .box { max-width: 400px; margin: 0 auto; background: #fff; padding: 28px 20px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
     .btn { background: #1a73e8; color: #fff; text-decoration: none; padding: 16px 24px; border-radius: 8px; font-size: 17px; font-weight: bold; display: block; margin-top: 14px; }
+    .btn-mail { background: #e8f0fe; color: #1a73e8; font-size: 16px; display: none; }
   </style>
 </head>
 <body>
   <div class="box">
-    <p style="margin:0 0 8px;font-size:16px">Nhấn nút bên dưới để mở ứng dụng Gmail:</p>
-    <a id="btn" class="btn" href="#">Mở ứng dụng Gmail</a>
+    <p style="margin:0 0 8px;font-size:16px">Chọn ứng dụng email bạn đang dùng trên máy:</p>
+    <a id="btnGmail" class="btn" href="#">Mở ứng dụng Gmail</a>
+    <a id="btnDefaultMail" class="btn btn-mail" href="#">Mở ứng dụng Mail mặc định (iPhone)</a>
   </div>
   <script>
     const to = "hotrodoitac@be.com.vn";
@@ -30,10 +32,20 @@ Lý do tôi muốn đổi SĐT
 
 Tôi cam kết đây là tự nguyện, mọi thông tin cung cấp là chính xác và hoàn toàn chịu trách nhiệm. Tôi chấp nhận gián đoạn kinh doanh (bao gồm cả dừng hoạt động do tranh chấp ), hoặc chấp nhận các ảnh hưởng khác liên quan thưởng, tài khoản tài xế (nếu có)`;
 
+    const mailtoUrl = `mailto:${to}?subject=${encodeURIComponent(su)}&body=${encodeURIComponent(body)}`;
+    const iosGmailUrl = `googlegmail:///co?to=${to}&subject=${encodeURIComponent(su)}&body=${encodeURIComponent(body)}`;
+
     const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-    document.getElementById("btn").href = isIOS
-      ? `googlegmail:///co?to=${to}&subject=${encodeURIComponent(su)}&body=${encodeURIComponent(body)}`
-      : `mailto:${to}?subject=${encodeURIComponent(su)}&body=${encodeURIComponent(body)}`;
+    const btnGmail = document.getElementById("btnGmail");
+    const btnDefaultMail = document.getElementById("btnDefaultMail");
+
+    if (isIOS) {
+      btnGmail.href = iosGmailUrl;
+      btnDefaultMail.href = mailtoUrl;
+      btnDefaultMail.style.display = "block";
+    } else {
+      btnGmail.href = mailtoUrl;
+    }
   </script>
 </body>
 </html>
